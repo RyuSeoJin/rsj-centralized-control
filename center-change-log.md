@@ -11,6 +11,36 @@
 
 ## 변경 이력 (최신이 위)
 
+### 2026-11-06 — 발표용 제안서 덱 모듈 proposal-deck을 더함
+
+사용자가 완성도 높은 게임 기획 제안서(디자인 도구로 만든 어두운 바탕 · 강조색 하나의 발표 덱)의 작업 방식을
+규칙으로 만들어 PPT로도 같은 품질을 내고 싶다고 했습니다(2026-11-06). 원본의 도형 · 글자 값을 읽기 전용으로
+재어 디자인 문법만 옮겼고, 원본의 게임 이름 · 내용 · 그림 · 작성자 정보는 넣지 않았습니다. 기존
+`app-planning-slides`는 Google Slides에서 함께 고치는 밝은 기획 문서가 목적이라 마스터 · 장식 · 글꼴 금지
+규칙과 부딪쳐, 테마로 넣지 않고 새 모듈로 갈랐습니다(사용자 확인 2026-11-06).
+
+- 새 모듈 `core/modules/proposal-deck/` — 분야 「기획 문서」, 켜면 `deck/`이 생김. `instead`로 `app-planning-slides` · `gdd`와
+  고르는 기준을 둠. 고르는 관계는 양쪽에 적으므로 `core/modules/app-planning-slides/module.json` ·
+  `core/modules/gdd/module.json`의 `instead`에도 `proposal-deck`을 한 줄씩 더함(모듈 지도 · README 재생성).
+- `core/modules/proposal-deck/rules/deck-design.md` — 깔끔함을 만드는 네 원리(고정된 틀 · 몇 개의 값 · 강조 하나 · 같은 읽기 순서), 틀 좌표, 그리드
+  (여백 66 · 내용 폭 1790 · 간격 24), 색 토큰 아홉 개와 강조색을 쓰는 자리(내용 강조는 한 장에 네 곳까지), 글자 크기
+  10단계 · 굵기 셋 · 고정 줄 간격, Pretendard 하나와 동아시아 글꼴 자리 · 대체 글꼴 · 글꼴 내장, 부품 11종, 제한 규칙 8개,
+  .pptx 주의, 토큰을 바꿀 때, 검수표.
+- `core/modules/proposal-deck/rules/deck-patterns.md` — 덱 구성 순서(표지 → 목차 → 장 → 마무리), 장 안의 읽기 순서(틀 → 요약 → 내용 → 설계 의도 →
+  결론 바), 장 유형 여덟 가지(표지 · 목차 · 비교 · 구조 · 표 · 번호 목록 · 막대 비교 · 마무리)와 한도 · 고르는 기준 · 강조
+  자리, 입력 형식, 프로젝트 안의 자리, 만드는 순서.
+- 도구 — `core/modules/proposal-deck/scripts/deckkit.py`(토큰 · 부품, 값의 정본) · `patterns.py`(장 유형) · `build_deck.py`(검증 · 생성 · `lint` · `render` ·
+  `embed` · `gallery`). `lint`는 토큰 밖 색 · 단계 밖 크기 · 허용 밖 글꼴 · 장 밖 도형을 오류로, 여백 밖 · 강조 다섯 곳 이상을
+  경고로 잡습니다. `render` · `embed`는 Windows의 PowerPoint가 있을 때만 돕니다.
+- 서식 — `core/modules/proposal-deck/design-template/deck.example.json`(가상의 게임으로 모든 장 유형) · `proposal-deck-template-catalog.md`(01 발표용 제안서 덱).
+- 검증: `check.py` 통과(예시 생성 · 검수 오류 0 · 망가뜨린 덱의 네 갈래 검출 · 강조 과다 경고 · 잘못된 입력 10종 거절).
+  PowerPoint로 견본 덱 8장을 렌더해 눈으로 봤고, 구조 장은 원본과 나란히 비교했습니다. `embed`로 Pretendard 3개가
+  실제로 들어간 것을 확인했습니다. 실제 프로젝트 덱에는 아직 써 보지 않았습니다(미실행).
+
+**태그**
+
+- `변경할 사항 없음` — 새 모듈이라 켜지 않은 프로젝트에는 할 일이 없습니다. 이미 만든 발표 자료를 이 모듈로 다시 만들지 않습니다
+
 ### 2026-10-30 13:10 — README의 「모듈 한눈에」에서 분야별 그림을 빼고 표 하나로 줄임
 
 분야마다 제목 · 질문 · 표 · 그림을 두니 README가 너무 길어졌습니다(사용자 결정 2026-10-30). README의 「모듈 한눈에」는

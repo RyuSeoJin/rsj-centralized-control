@@ -197,6 +197,7 @@ flowchart LR
 | 기획 문서 | `planning-spec` | 기능 골격과 상세 사양으로 기획 정본을 작성합니다 | — |
 |  | `app-planning-slides` | 앱 기획 문서를 프롬프트로 채워 Google Slides로 냅니다 | python-pptx, Google Slides(선택) |
 |  | `gdd` | 코드 전에 시스템 하나를 합의하는 기획서를 쓰고, 프로토타입으로 확인합니다 | — |
+|  | `proposal-deck` | 기획 제안서를 발표용 덱(.pptx)으로 냅니다 | python-pptx, Pretendard, Microsoft PowerPoint (Windows)(선택) |
 |  | `ui-terms` | 화면 부품을 같은 이름으로 부르는 UI 용어집 | — |
 | 문서 외형 · 사이트 | `document-site` (워크스페이스) | 공통 HTML 디자인과 문서 탐색을 제공합니다 | — |
 |  | `qa-site` (워크스페이스) | QA 분석 서식과 메뉴를 공통 문서 사이트에 더합니다 | — |
@@ -236,12 +237,14 @@ flowchart LR
 | Ghidra · Hopper · IDA | 설치 프로그램 | `rea`(선택) |
 | Google Slides | 웹 서비스 | `app-planning-slides`(선택) |
 | Microsoft Edge | 설치 프로그램 | `workflow-explorer`(선택) |
+| Microsoft PowerPoint (Windows) | 설치 프로그램 | `proposal-deck`(선택) |
 | Node.js | 실행 환경 | `app-preview`(선택), `app-simulator`(선택), `agent-office`, `rea` |
 | openpyxl | 라이브러리 | `tc` |
 | Penpot | 웹 서비스 | `penpot-ux` |
 | Pillow | 라이브러리 | `workflow-explorer`(선택), `pixel-art` |
 | Playwright | 라이브러리 | `app-preview`(선택), `workflow-explorer`(선택) |
-| python-pptx | 라이브러리 | `app-planning-slides` |
+| Pretendard | 설치 프로그램 | `proposal-deck` |
+| python-pptx | 라이브러리 | `app-planning-slides`, `proposal-deck` |
 | REA | MCP 서버 | `reverse-analysis`, `rea` |
 | Spine | 설치 프로그램 | `pixel-art`(선택) |
 | Unreal Engine | 설치 프로그램 | `ue-build`, `ue-localization`, `ue-umg` |

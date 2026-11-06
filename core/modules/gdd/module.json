@@ -18,6 +18,10 @@
     {
       "name": "app-planning-slides",
       "why": "앱 기획 문서를 슬라이드로 공유하는 것이 목적일 때"
+    },
+    {
+      "name": "proposal-deck",
+      "why": "기획 제안서를 발표용 덱(.pptx)으로 보여 주는 것이 목적일 때"
     }
   ]
 }

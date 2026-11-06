@@ -1,0 +1,37 @@
+{
+  "scope": "project",
+  "group": "planning",
+  "creates": [
+    "deck"
+  ],
+  "instead": [
+    {
+      "name": "app-planning-slides",
+      "why": "팀이 Google Slides에서 함께 고치는 앱 기획 문서일 때"
+    },
+    {
+      "name": "gdd",
+      "why": "구현 전 시스템 하나를 깊게 합의하는 HTML 기획서일 때"
+    }
+  ],
+  "external": [
+    {
+      "name": "python-pptx",
+      "kind": "library",
+      "use": ".pptx 생성 · 검수",
+      "required": true
+    },
+    {
+      "name": "Pretendard",
+      "kind": "program",
+      "use": "덱 글꼴 — 만드는 컴퓨터와 발표 컴퓨터에 설치 (OFL)",
+      "required": true
+    },
+    {
+      "name": "Microsoft PowerPoint (Windows)",
+      "kind": "program",
+      "use": "장 렌더(render)와 글꼴 내장(embed)",
+      "required": false
+    }
+  ]
+}

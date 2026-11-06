@@ -37,6 +37,8 @@
 - `gdd` — 코드 전에 시스템 하나를 합의하는 기획서를 쓰고, 프로토타입으로 확인합니다
   - 언제 켜나: 구현 전에 기획을 문서로 합의하는가? 그렇다면 켭니다. 구현 문서만 쓰는 프로젝트라면 켜지 않습니다. UE 프로젝트라면 구현 문서를 위해 ue-doc 모듈도 함께 켭니다.
   - 전제 사슬: `gdd` ← `planning-spec`
+- `proposal-deck` — 기획 제안서를 발표용 덱(.pptx)으로 냅니다
+  - 언제 켜나: 기획 제안서를 발표용 슬라이드로 만들어 보여 주는가? 그렇다면 켭니다. 팀이 함께 고치는 앱 기획 문서(Google Slides)라면 `app-planning-slides`, 구현 전에 시스템 하나를 깊게 합의하는 HTML 기획서라면 `gdd`가 맞습니다.
 - `ui-terms` — 화면 부품을 같은 이름으로 부르는 UI 용어집
   - 언제 켜나: 화면(웹 · 앱 · 게임 UI)을 글로 설명하거나 AI에게 화면을 만들어 달라고 요청하는가? 그렇다면 켭니다. 화면 없이 문서 · 도구 · 데이터만 다루는 프로젝트라면 켜지 않습니다.
 
@@ -149,6 +151,8 @@
 | 이 모듈 | 이쪽이 맞을 때 | 저 모듈 | 저쪽이 맞을 때 |
 |---|---|---|---|
 | `app-planning-slides` | 앱 기획 문서를 슬라이드로 공유하는 것이 목적일 때 | `gdd` | 구현 전 시스템 하나를 깊게 합의하는 HTML 기획서가 목적일 때 |
+| `app-planning-slides` | 팀이 Google Slides에서 함께 고치는 앱 기획 문서일 때 | `proposal-deck` | 고치는 문서가 아니라 발표용 제안서 덱이 목적일 때 |
+| `gdd` | 구현 전 시스템 하나를 깊게 합의하는 HTML 기획서일 때 | `proposal-deck` | 기획 제안서를 발표용 덱(.pptx)으로 보여 주는 것이 목적일 때 |
 | `app-preview` | 화면 데이터를 여러 기기 크기에서 나란히 비교할 때 | `app-simulator` | 프로토타입 앱 하나를 기기 틀과 개발용 조작으로 돌려 볼 때 |
 | `app-preview` | 화면 크기별 전환 비교가 목적일 때 | `workflow-explorer` | 흐름의 갈래와 주체(유저 · 시스템)를 따라가며 읽을 때 |
 | `app-wireframe` | 앱 시뮬레이터의 화면을 Figma 키트로 와이어프레임을 만들 때 | `penpot-ux` | 시뮬레이터 없이 Penpot에서 화면 흐름도 · 와이어프레임을 설계할 때 |
@@ -193,6 +197,7 @@ flowchart LR
 | `planning-spec` | 기능 골격과 상세 사양으로 기획 정본을 작성합니다 | — |
 | `app-planning-slides` | 앱 기획 문서를 프롬프트로 채워 Google Slides로 냅니다 | python-pptx, Google Slides(선택) |
 | `gdd` | 코드 전에 시스템 하나를 합의하는 기획서를 쓰고, 프로토타입으로 확인합니다 | — |
+| `proposal-deck` | 기획 제안서를 발표용 덱(.pptx)으로 냅니다 | python-pptx, Pretendard, Microsoft PowerPoint (Windows)(선택) |
 | `ui-terms` | 화면 부품을 같은 이름으로 부르는 UI 용어집 | — |
 
 ```mermaid
@@ -200,6 +205,7 @@ flowchart LR
   m_planning_spec["planning-spec"]
   m_app_planning_slides["app-planning-slides"]
   m_gdd["gdd"]
+  m_proposal_deck["proposal-deck"]
   m_ui_terms["ui-terms"]
   m_app_simulator["app-simulator<br/>(앱 체험 · 프로토타입)"]:::other
   m_app_wireframe["app-wireframe<br/>(앱 체험 · 프로토타입)"]:::other
@@ -224,6 +230,8 @@ flowchart LR
   m_ui_terms -.- m_penpot_ux
   m_ui_terms -.- m_game_html
   m_app_planning_slides <-.-> m_gdd
+  m_app_planning_slides <-.-> m_proposal_deck
+  m_gdd <-.-> m_proposal_deck
   classDef other fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:4 3,color:#4b5563
 ```
 
@@ -439,6 +447,7 @@ flowchart LR
 | Ghidra · Hopper · IDA | 설치 프로그램 | `rea` | 선택 | 실행 파일 분석 엔진 |
 | Google Slides | 웹 서비스 | `app-planning-slides` | 선택 | 공유본 — .pptx를 Google Drive에서 변환해 함께 고침 |
 | Microsoft Edge | 설치 프로그램 | `workflow-explorer` | 선택 | 캡처용 브라우저 |
+| Microsoft PowerPoint (Windows) | 설치 프로그램 | `proposal-deck` | 선택 | 장 렌더(render)와 글꼴 내장(embed) |
 | Node.js | 실행 환경 | `app-preview` | 선택 | 실행기 문법 점검 |
 |  |  | `app-simulator` | 선택 | 점검의 문법 검사 |
 |  |  | `agent-office` | 예 | 사무실 앱 실행 — 20 이상 |
@@ -449,7 +458,9 @@ flowchart LR
 |  |  | `pixel-art` | 예 | 변환 · 검사 · 시트 도구 |
 | Playwright | 라이브러리 | `app-preview` | 선택 | 브라우저 동작 시험 |
 |  |  | `workflow-explorer` | 선택 | 화면 썸네일 캡처 — 탐색기 조립에는 필요 없음 |
+| Pretendard | 설치 프로그램 | `proposal-deck` | 예 | 덱 글꼴 — 만드는 컴퓨터와 발표 컴퓨터에 설치 (OFL) |
 | python-pptx | 라이브러리 | `app-planning-slides` | 예 | .pptx 생성 |
+|  |  | `proposal-deck` | 예 | .pptx 생성 · 검수 |
 | REA | MCP 서버 | `reverse-analysis` | 예 | 분석 도구 — 설치 점검은 rea 모듈 |
 |  |  | `rea` | 예 | 역분석 MCP 서버 · 명령줄 도구 |
 | Spine | 설치 프로그램 | `pixel-art` | 선택 | 파츠 리깅 · 뼈대 애니메이션 |

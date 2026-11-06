@@ -99,6 +99,11 @@
 
 ## 백로그
 
+- **proposal-deck 프로젝트 강조색** — 강조색을 프로젝트가 바꾸는 자리가 도구에 없습니다(`deck-design.md` 「강조색을 바꿀 때」).
+  입력 `deck.accent`를 받아 `accent_dim`을 계산하고 `lint`의 팔레트에 넣을지, 처음 바꾸려는 프로젝트가 생길 때 정합니다.
+- **proposal-deck 실제 덱 첫 실행** — 견본만 만들어 봤습니다. 첫 실제 제안서에서 넘친 글 · 모자란 장 유형 · 어긋난
+  글자 폭 어림(`text_width`)을 `check.py` 케이스와 장 유형에 더합니다. 그림이 든 표지 · 비교 장도 그때 렌더해 봅니다.
+
 - **흐름도 규칙의 겹친 본문 정리** — 흐름도의 뜻은 `core/base/rules/flowchart.md`로 모았지만, workflow-explorer
   `explorer.md` 「화면과 동작」과 app-planning-slides `slide-patterns.md` 「기능 흐름도 기호」 · 「서비스 흐름도의 공통 기준」에
   같은 뜻을 풀어 쓴 문장이 남아 있습니다(지금은 두 곳 모두 base를 기준으로 가리킴). 구현값(크기 · 간격 · 상호작용)만
