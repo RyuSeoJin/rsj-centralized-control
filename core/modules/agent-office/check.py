@@ -60,7 +60,7 @@ def check_rule():
     f = c.floor_for_repo(floors, repo)
     if not f or f["id"] != "hit":
         fails.append("층 찾기 — 보관하지 않은 같은 폴더의 층을 골라야 합니다: %r" % f)
-    gaps = c.role_gaps({"writerRole": "먼저 CLAUDE.md를 읽습니다", "reviewerRole": "검토합니다"})
+    gaps = c.role_gaps({"writerRole": "먼저 AGENTS.md를 읽습니다", "reviewerRole": "검토합니다"})
     if gaps != ["검토"]:
         fails.append("역할 문구 판정 — 검토만 빠져야 합니다: %r" % gaps)
     return fails

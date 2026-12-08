@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
-"""read-gates.md (정본) -> AGENTS.md · CLAUDE.md §참조 규칙 (파생)
+"""read-gates.md (정본) -> AGENTS.md 표시 주석 사이 (파생)
 
 파이프라인에서의 위치
 --------------------
   core/base/rules/read-gates.md   (정본 — 읽기 게이트 · 착수 보고 · 경로별 참조 규칙)
-    │  이 스크립트 — 절을 이름으로 찾아 두 자리에 찍는다
-    ├──▶ AGENTS.md           (루트 · 전량)   Codex가 세션마다 자동으로 읽는다
-    └──▶ CLAUDE.md §참조 규칙 (마커 안쪽만)  Claude Code가 세션마다 자동으로 읽는다
+    │  이 스크립트 — 절을 이름으로 찾아 한 자리에 찍는다
+    └──▶ AGENTS.md (마커 안쪽만)   저장소의 진입점이자 규칙 정본. 마커 바깥은 손으로 쓴다
+         CLAUDE.md                  `@AGENTS.md` 한 줄로 불러오기만 한다 — 찍지 않는다
 
   · 도구마다 규칙을 따로 적어 두면 한쪽만 고쳤을 때 어긋나는데, 어긋나도 에러가 나지 않는다.
-    그래서 정본을 하나 두고 찍어 내고, 낡으면 regen.py --check가 잡는다
-  · CLAUDE.md는 통째로 파생물이 아니다. 마커 사이의 표만 갈아 끼우고 나머지는 손대지 않는다
+    그래서 정본은 AGENTS.md 하나로 두고, Claude Code는 CLAUDE.md의 @AGENTS.md로 같은 파일을 읽는다
+  · AGENTS.md는 통째로 파생물이 아니다. 마커 사이만 갈아 끼우고 나머지는 손대지 않는다
   · 절 제목이 곧 인터페이스다 — SEC_* 상수의 이름으로 찾는다
 
 사용법:
-    python gen_read_gates.py --repo-root . --target agents
-    python gen_read_gates.py --repo-root . --target claude
-    python gen_read_gates.py --repo-root . --target agents --check   # 쓰지 않고 다른지만 본다
+    python gen_read_gates.py --repo-root .
+    python gen_read_gates.py --repo-root . --check   # 쓰지 않고 다른지만 본다
 """
+# CHANGELOG · 2026-12-08: (변경) AGENTS.md를 정본 진입점으로 — 마커 사이에 세 절을 찍고, CLAUDE.md 대상은 없앰
 import argparse
 import io
 import os
@@ -32,17 +32,11 @@ SEC_PATHS = "경로별 참조 규칙"
 MARK_OPEN = "<!-- gen:read-gates -->"
 MARK_CLOSE = "<!-- /gen:read-gates -->"
 
-HEAD = """# AGENTS.md
+#: 옛 방식(AGENTS.md 전량 생성)으로 만든 파일의 첫머리 — 옮기는 법을 알리고 멈춘다
+OLD_HEAD = "<!-- core/base/rules/read-gates.md에서 생성됩니다. 직접 고치지 않습니다. -->"
 
-<!-- core/base/rules/read-gates.md에서 생성됩니다. 직접 고치지 않습니다. -->
-
-이 저장소의 규칙 정본은 `CLAUDE.md`와 `core/base/`입니다. 이 파일은 규칙을 새로 정의하지 않고,
-**작업 전에 무엇을 읽어야 하는지**만 모아 둔 게이트입니다. 내용이 어긋나면 `CLAUDE.md`가
-정본입니다.
-"""
-
-FOOT = ("`core/base/rules/read-gates.md`에서 생성 · "
-        "고칠 곳은 그 파일이고, 고친 뒤에는 `core/base/scripts/regen.py`를 돌립니다")
+NOTE = ("<!-- 이 표시 주석 사이는 core/base/rules/read-gates.md에서 생성됩니다. "
+        "고칠 곳은 그 파일이고, 고친 뒤에는 core/base/scripts/regen.py를 돌립니다. -->")
 
 
 def repo_root(start=None):
@@ -81,35 +75,39 @@ def need(secs, name, src):
     return secs[name]
 
 
-def only_table(block):
-    """설명 문단을 떼고 표만 남긴다 — CLAUDE.md 쪽은 표 아래 설명을 이미 갖고 있다"""
-    return "\n".join(l for l in block.split("\n") if l.startswith("|"))
-
-
 def trim_hr(block):
-    """절 끝의 구분선을 뗀다 — 정본에서는 다음 절과의 경계지만, 여기서는 꼬리말과 겹친다"""
+    """절 끝의 구분선을 뗀다 — 정본에서는 다음 절과의 경계지만, 여기서는 표시 주석과 겹친다"""
     lines = block.split("\n")
     while lines and lines[-1].strip() in ("", "---"):
         lines.pop()
     return "\n".join(lines)
 
 
-def build_agents(secs):
-    parts = [HEAD]
-    for name in (SEC_GATE, SEC_REPORT, SEC_PATHS):
-        parts.append("## %s\n\n%s\n\n---\n" % (name, trim_hr(secs[name])))
-    parts.append("%s\n" % FOOT)
+def build_block(secs):
+    parts = [NOTE, ""]
+    names = (SEC_GATE, SEC_REPORT, SEC_PATHS)
+    for k, name in enumerate(names):
+        parts.append("## %s\n\n%s" % (name, trim_hr(secs[name])))
+        if k < len(names) - 1:
+            parts.append("\n---\n")
     return "\n".join(parts)
 
 
-def build_claude(old, table):
+def build_agents(old, block):
     """마커 사이만 갈아 끼운다. 마커가 없으면 어디에 넣을지 정할 수 없으므로 멈춘다"""
     i = old.find(MARK_OPEN)
     j = old.find(MARK_CLOSE)
     if i < 0 or j < 0 or j < i:
-        sys.stderr.write("CLAUDE.md 에 %s … %s 마커가 없습니다\n" % (MARK_OPEN, MARK_CLOSE))
+        if OLD_HEAD in old:
+            sys.stderr.write(
+                "AGENTS.md가 옛 방식(전량 생성)입니다. CLAUDE.md의 내용을 AGENTS.md로 옮기고 "
+                "%s … %s 마커를 둔 뒤, CLAUDE.md는 @AGENTS.md 한 줄로 바꿉니다 "
+                "(core/base/design-template/repo/AGENTS.md · CLAUDE.md 서식)\n"
+                % (MARK_OPEN, MARK_CLOSE))
+        else:
+            sys.stderr.write("AGENTS.md 에 %s … %s 마커가 없습니다\n" % (MARK_OPEN, MARK_CLOSE))
         sys.exit(2)
-    return old[:i] + MARK_OPEN + "\n" + table + "\n" + old[j:]
+    return old[:i] + MARK_OPEN + "\n" + block + "\n" + old[j:]
 
 
 def write(path, text, check):
@@ -129,7 +127,6 @@ def write(path, text, check):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo-root", default=None)
-    ap.add_argument("--target", choices=("agents", "claude"), required=True)
     ap.add_argument("--check", action="store_true",
                     help="쓰지 않고 정본과 다른지만 봅니다")
     args = ap.parse_args()
@@ -145,11 +142,12 @@ def main():
     for n in (SEC_GATE, SEC_REPORT, SEC_PATHS):
         need(secs, n, "core/base/rules/read-gates.md")
 
-    if args.target == "agents":
-        return write(os.path.join(root, "AGENTS.md"), build_agents(secs), args.check)
-    p = os.path.join(root, "CLAUDE.md")
+    p = os.path.join(root, "AGENTS.md")
+    if not os.path.exists(p):
+        sys.stderr.write("AGENTS.md가 없습니다 — core/base/design-template/repo/AGENTS.md 서식으로 만듭니다\n")
+        return 2
     old = io.open(p, encoding="utf-8").read()
-    return write(p, build_claude(old, only_table(secs[SEC_PATHS])), args.check)
+    return write(p, build_agents(old, build_block(secs)), args.check)
 
 
 if __name__ == "__main__":

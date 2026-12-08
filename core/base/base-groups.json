@@ -4,7 +4,7 @@
       "id": "start",
       "label": "작업을 시작하고 범위를 정할 때",
       "rules": ["rules/read-gates.md", "rules/change-scope.md", "rules/rule-conflict.md",
-                "rules/feature-request.md", "rules/agent-delegation.md"]
+                "rules/feature-request.md", "rules/agent-delegation.md", "rules/reporting.md"]
     },
     {
       "id": "docs",

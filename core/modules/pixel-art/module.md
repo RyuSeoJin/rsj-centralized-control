@@ -38,7 +38,7 @@
 Aseprite 실행 파일을 찾고 배치 모드로 돌리는 일은 컴퓨터마다 다른 환경의 일이라, 호스트 모듈
 `aseprite`가 맡습니다. 호스트 모듈은 켜는 대상이 아니므로 위 전제 절에 적지 않고, 아래 읽기
 게이트의 첫 줄로 부릅니다. 이 모듈을 켠 프로젝트에서만 환경 점검이 작업 흐름에 들어오고, 다른
-프로젝트나 저장소 진입점(`CLAUDE.md`)은 이 정보를 싣지 않습니다.
+프로젝트나 저장소 진입점(`AGENTS.md`)은 이 정보를 싣지 않습니다.
 
 ```bash
 python core/modules/aseprite/scripts/aseprite_env.py
@@ -72,3 +72,5 @@ python core/modules/pixel-art/check.py
 환경이라 점검에 넣지 않습니다.
 
 <!-- CHANGELOG · 2026-10-12: (변경) 참조를 항목 제목과 작업 유형 이름으로 표기 -->
+
+<!-- CHANGELOG · 2026-12-08: (변경) 저장소 진입점 표기를 AGENTS.md로 -->

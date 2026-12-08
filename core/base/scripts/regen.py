@@ -9,7 +9,7 @@
 
 무엇을 다시 만드나
 -----------------
-  base           읽기 게이트 두 자리(AGENTS.md · CLAUDE.md 참조 규칙)
+  base           읽기 게이트(AGENTS.md 표시 주석 사이)
                  base 규칙 지도(core/base/base-groups.json이 있을 때)
                  모듈 지도(모듈 폴더에 groups.json이 있을 때 — 폴더를 훑어 만듭니다)
                  README.md의 표시 구역(「base 규칙」 · 「모듈 한눈에」 — 표시가 있을 때만)
@@ -34,6 +34,7 @@ jobs.py의 모양 (모듈 폴더 바로 밑, 필요한 함수만 둡니다)
     python core/base/scripts/regen.py            다시 만든다
     python core/base/scripts/regen.py --check    낡은 것만 알려준다 (만들지 않음)
 """
+# CHANGELOG · 2026-12-08: (변경) 읽기 게이트를 AGENTS.md 한 자리로
 # CHANGELOG · 2026-10-12: 작업 수집 전 전체 모듈 전제 검사
 import argparse
 import importlib.util
@@ -84,14 +85,11 @@ def enabled(folder):
 
 def base_jobs():
     out = []
-    #: 읽기 게이트는 두 자리에 찍힌다 — 한쪽만 다시 만들면 도구마다 규칙이 갈린다
+    #: 읽기 게이트는 AGENTS.md 한 자리에 찍힌다 — CLAUDE.md는 @AGENTS.md로 불러오기만 한다
     gates = os.path.join(CORE, "base", "rules", "read-gates.md")
     gen_g = os.path.join(CORE, "base", "scripts", "gen_read_gates.py")
-    for target, out_path, label in (
-            ("agents", os.path.join(ROOT, "AGENTS.md"), "읽기 게이트 — AGENTS.md"),
-            ("claude", os.path.join(ROOT, "CLAUDE.md"), "읽기 게이트 — CLAUDE.md 참조 규칙")):
-        out.append((label, [gates, gen_g], out_path,
-                    [sys.executable, gen_g, "--repo-root", ROOT, "--target", target]))
+    out.append(("읽기 게이트 — AGENTS.md", [gates, gen_g], os.path.join(ROOT, "AGENTS.md"),
+                [sys.executable, gen_g, "--repo-root", ROOT]))
     out += base_map_job()
     out += module_map_job()
     return out
@@ -225,7 +223,7 @@ def main():
 
     old = [j for j in todo if stale(j[1], j[2])]
     if args.check:
-        # 읽기 게이트는 수정 시각이 아니라 내용으로 봅니다 — CLAUDE.md는 손으로 고치는
+        # 읽기 게이트는 수정 시각이 아니라 내용으로 봅니다 — AGENTS.md는 손으로 고치는
         # 부분이 있어 시각만 보면 늘 낡은 것으로 잡힙니다. 모듈 지도도 내용으로 봅니다 —
         # 모듈 폴더를 지우는 일은 남은 파일의 수정 시각에 드러나지 않습니다
         old = [j for j in old if not j[0].startswith(BY_CONTENT)]

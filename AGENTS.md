@@ -1,10 +1,44 @@
-# AGENTS.md
+# AGENTS.md — rsj-centralized-control
 
-<!-- core/base/rules/read-gates.md에서 생성됩니다. 직접 고치지 않습니다. -->
+문서 제작과 저장소 운영의 **중앙 규칙 정본**을 관리하는 저장소입니다. 각 작업 저장소는 이 저장소의
+`core/`를 받아 쓰고(`core/base/rules/central-sync.md`), 중앙 규칙은 **여기서만** 고칩니다.
+이 파일은 이 저장소에서 일할 때의 진입점이자 규칙의 정본입니다. Claude Code는 `CLAUDE.md`의
+`@AGENTS.md` 한 줄로 이 파일을 불러오므로, 어느 AI 도구로 들어와도 같은 규칙을 읽습니다. 규칙을 고칠 때는
+`CLAUDE.md`가 아니라 이 파일을 고칩니다.
 
-이 저장소의 규칙 정본은 `CLAUDE.md`와 `core/base/`입니다. 이 파일은 규칙을 새로 정의하지 않고,
-**작업 전에 무엇을 읽어야 하는지**만 모아 둔 게이트입니다. 내용이 어긋나면 `CLAUDE.md`가
-정본입니다.
+## 폴더 구조
+
+- `core/base/` — 안 켤 수 없는 중앙 규칙. `doc-playbook.md`(문서 제작 절차) · `dictionary.md`(중앙
+  용어집 색인) · `rules/`(방법론 · 운영 규칙) · `scripts/`(검사 · 재생성 · 받기 도구) ·
+  `design-guide/`(기본 마스터 · 시각 규칙서 · 글꼴) · `design-template/`(고르는 법 · 프로젝트와
+  저장소의 빈 서식).
+- `core/modules/` — 골라 켜는 모듈. 각 모듈의 `module.md`가 자기소개(언제 켜나 · 따라오는 것 ·
+  전제)입니다. 목록은 `python core/base/scripts/module.py list`로 봅니다.
+- `center-change-log.md` · `center-remaining-work.md` — 중앙 규칙의 이력과 남은 일.
+- `center-tool-specs/` — 규칙만 들어가고 도구가 아직 없는 것의 구현 명세. 중앙 남은 작업이 이름으로 가리킵니다.
+- `README.md` — 받아 가는 법.
+
+**base와 modules를 가르는 기준**은 「이 규칙을 안 켠 프로젝트가 있을 수 있는가」, **중앙과 프로젝트를
+가르는 기준**은 「문장에서 프로젝트 이름을 지워도 성립하는가」입니다(`core/base/rules/site-structure.md`).
+
+## 이 저장소에서 일할 때 (필수)
+
+1. **작업 전에 `center-change-log.md`와 `center-remaining-work.md`를 읽습니다.** 세션을 시작할 때 한 번,
+   이 컴퓨터에 받아 둔 받아 가는 저장소의 「중앙에 되돌려 보낼 것」을 읽어 들어온 것이 있는지 알립니다
+   (`core/base/rules/central-sync.md` 「중앙에서 작업을 시작할 때 — 들어온 것 읽기」).
+2. `core/`에 **특정 저장소 · 프로젝트의 이름 · 값 · 경로를 적지 않습니다.** 예시는 자리 표시자로 씁니다.
+3. base 문서는 모듈 이름이나 모듈 안의 파일을 가리키지 않습니다. `check_rules.py`의 경로 검사가 잡습니다.
+4. 규칙을 바꾸면 `center-change-log.md`에 항목과 **태그**(받아 가는 쪽의 할 일)를 적습니다.
+5. 커밋 전에 검사 셋을 돌립니다 — `regen.py --check` · `check_rules.py` · 모듈 점검
+   (`python core/modules/{모듈}/check.py`) · 도구 시험(`python -m unittest discover -s core/base/scripts -p "test_*.py"`).
+6. 커밋 · push · 태그는 요청과 승인이 있을 때만 합니다(`core/base/rules/git-rules.md`). 이 저장소의
+   커밋 제목은 `{유형}(center): …`입니다(예: `feat(center): …`).
+7. 요청 범위 밖의 수정은 제안만 합니다(`core/base/rules/change-scope.md`).
+
+---
+
+<!-- gen:read-gates -->
+<!-- 이 표시 주석 사이는 core/base/rules/read-gates.md에서 생성됩니다. 고칠 곳은 그 파일이고, 고친 뒤에는 core/base/scripts/regen.py를 돌립니다. -->
 
 ## 읽기 게이트
 
@@ -13,7 +47,8 @@
 
 | 상황 | 읽는 파일 | 멈추는 자리 |
 |---|---|---|
-| 모든 작업 | `CLAUDE.md` · `core/base/rules/change-scope.md` | 요청 범위 밖의 수정은 제안만 합니다 |
+| 모든 작업 | `AGENTS.md` · `core/base/rules/change-scope.md` | 요청 범위 밖의 수정은 제안만 합니다 |
+| 사용자에게 보고 · 안내 · 질문할 때 (항상) | `core/base/rules/reporting.md` | — |
 | 프로젝트 작업 | 그 프로젝트의 change-log(「현행 기준」 먼저) · remaining-work | — |
 | 사양 · 구현 · 파생물을 만들거나 고칠 때 | `core/base/rules/canonical-source.md` · 프로젝트의 `canonical-registry.md`(없으면 현행 기준과 기존 정본) · 해당 정본과 부모 정본 | 등록대장이 없으면 이번 범위부터 등록합니다. 미등록 범위는 먼저 소유와 승인 상태를 정합니다. 충돌 · 승인되지 않은 동작 변경은 해결 전 적용하지 않습니다 |
 | 프로젝트에 구조 설정이 있을 때 | 프로젝트 루트의 `{폴더}-structure.json` · 등록된 자료의 정본과 승인 상태 | archive 역할은 특정 이력 요청 때만 읽습니다 |
@@ -69,7 +104,4 @@
 
 이 표가 이렇게 갈린 이유는, 지나간 정보와 미확정 정보가 평상시 작업에 섞이는 것을 막기 위해서입니다.
 규칙이 같은 것끼리 폴더로 묶어, 파일마다 규칙을 외우지 않고 **경로만 보고** 판단하게 했습니다.
-
----
-
-`core/base/rules/read-gates.md`에서 생성 · 고칠 곳은 그 파일이고, 고친 뒤에는 `core/base/scripts/regen.py`를 돌립니다
+<!-- /gen:read-gates -->

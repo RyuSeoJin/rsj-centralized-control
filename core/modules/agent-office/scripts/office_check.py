@@ -26,7 +26,9 @@ from office_hook import office_url, is_loopback  # noqa: E402
 
 NODE_MIN = 20
 HOOK_SCRIPT = "office_hook.py"
-RULE_ENTRY = "CLAUDE.md"
+#: 규칙 진입점 — CLAUDE.md는 @AGENTS.md 한 줄이라, 폴더 도구로 읽는 에이전트에게는 AGENTS.md를 가리킵니다
+# CHANGELOG · 2026-12-08: (변경) CLAUDE.md → AGENTS.md
+RULE_ENTRY = "AGENTS.md"
 
 
 def node_ok(version):

@@ -2,7 +2,7 @@
 
 AI(Claude Code · Codex)와 함께 작업하는 여러 저장소에, **같은 작업 규칙을 한 곳에서 나눠 주는 중앙 규칙 저장소**입니다.
 
-규칙은 이 저장소에서만 고치고, 각 작업 저장소는 `core/` 폴더를 받아서 씁니다. 받은 저장소의 `CLAUDE.md` · `AGENTS.md`가 그 규칙을 가리키도록 만들어지기 때문에, AI는 작업을 시작할 때 필요한 규칙만 골라 읽습니다.
+규칙은 이 저장소에서만 고치고, 각 작업 저장소는 `core/` 폴더를 받아서 씁니다. 받은 저장소의 `AGENTS.md`가 그 규칙을 가리키도록 만들어지고 `CLAUDE.md`는 그 파일을 불러오기만 하기 때문에, AI는 작업을 시작할 때 필요한 규칙만 골라 읽습니다.
 
 ## 왜 만들었나요
 
@@ -106,7 +106,7 @@ python core/base/scripts/sync_core.py --from https://github.com/RyuSeoJin/rsj-ce
 └─ {작업 저장소 B}/
 ```
 
-프로젝트 파일이 중앙 저장소에 섞여 들어오면 GitHub Actions(`.github/workflows/central-gate.yml`)가 막습니다. 이 저장소에서 일할 때의 절차는 [CLAUDE.md](CLAUDE.md)에 있습니다.
+프로젝트 파일이 중앙 저장소에 섞여 들어오면 GitHub Actions(`.github/workflows/central-gate.yml`)가 막습니다. 이 저장소에서 일할 때의 절차는 [AGENTS.md](AGENTS.md)에 있습니다.
 
 ## 들어 있는 것
 
@@ -133,6 +133,7 @@ python core/base/scripts/sync_core.py --from https://github.com/RyuSeoJin/rsj-ce
 |  | [rule-conflict](core/base/rules/rule-conflict.md) | 규칙이 어긋날 때 무엇을 기준으로 고르는가 | 규칙끼리 어긋날 때 |
 |  | [feature-request](core/base/rules/feature-request.md) | 「이 기능을 넣고 싶다」가 나왔을 때 무엇부터 보는가 | 「이 기능(규칙 · 서식 · 도구)을 넣고 싶다」 |
 |  | [agent-delegation](core/base/rules/agent-delegation.md) | 일을 여러 에이전트에 나눠 맡길 때의 규칙 | 일을 여러 에이전트에 나눠 맡길 때 |
+|  | [reporting](core/base/rules/reporting.md) | 사용자에게 보고하고 답하는 법 | 사용자에게 보고 · 안내 · 질문할 때 (항상) |
 | 문서를 만들 때 | [doc-playbook](core/base/doc-playbook.md) | 문서 제작 요청을 받았을 때 처음부터 끝까지 따르는 절차 | 문서 제작 (설명 · 분석 · 설계 · 기획서) |
 |  | [writing-principles](core/base/rules/writing-principles.md) | 처음 보는 사람도 혼자 읽고 따라 할 수 있게 쓰는 법 | 문서 제작 (설명 · 분석 · 설계 · 기획서) |
 |  | [doc-write-style](core/base/rules/doc-write-style.md) | 문체와 문장 구조를 정하는 문서 | 문서를 쓰거나 고칠 때 |

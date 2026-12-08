@@ -33,7 +33,7 @@
 역할 문구가 「폴더의 규칙 파일을 먼저 읽어라」라고 시킬 때만 전달됩니다.
 
 1. 층을 만들면 작성 · 검토 역할 문구를 `templates/office-roles.md`의 견본으로 채웁니다. 견본은
-   `CLAUDE.md` → 프로젝트 change-log의 현행 기준 → remaining-work → 업무에 관련된 `core/` 규칙
+   `AGENTS.md` → 프로젝트 change-log의 현행 기준 → remaining-work → 업무에 관련된 `core/` 규칙
    순으로 읽게 합니다.
 2. 층의 폴더가 비어 있거나 `core/`가 없는 폴더이면, 사무실은 규칙을 읽을 수 없습니다. 「규칙을 모든
    층에 적용해」 같은 업무를 맡기기 전에, 각 층의 폴더가 중앙 규칙을 받은 저장소인지 먼저 확인합니다
@@ -132,7 +132,7 @@ python core/modules/agent-office/scripts/office_check.py --repo .
 |---|---|
 | Node.js · CLI | `node`(20 이상)가 PATH에 있습니다. `claude` · `codex`가 PATH에 없으면 경고입니다 — 사무실 앱은 다른 설치 자리도 찾습니다 |
 | 사무실 | 사무실 주소가 응답하고, 사무실이 두 CLI의 로그인을 확인합니다 |
-| 층 | 이 저장소 루트를 폴더로 가진 층이 있고, 그 층의 역할 문구가 `CLAUDE.md`를 읽게 합니다 |
+| 층 | 이 저장소 루트를 폴더로 가진 층이 있고, 그 층의 역할 문구가 `AGENTS.md`를 읽게 합니다 |
 | 활동 입구 | `GET /api/activity`가 응답합니다. 없으면 경고 — 맡기기는 되지만 지켜보기는 화면에 안 나옵니다 |
 | 훅 | 프로젝트 `.claude/settings*.json`에 `office_hook.py` 훅이 있습니다. 없으면 경고 |
 
@@ -174,3 +174,5 @@ python core/modules/agent-office/scripts/office_check.py --repo .
 4. **이미 잘 만든 외부 픽셀 아트 묶음을 쓸 수도 있습니다.** 생성 그림이 작은 크기에서 뭉개지면, 같은 크기로
    처음부터 그려진 묶음이 낫습니다. 쓰기 전에 라이선스(재배포 · 상업 사용)를 묶음의 원본 페이지에서 확인하고,
    받은 출처 · 버전 · 라이선스 원문을 묶음과 함께 둡니다. 유료이거나 재배포를 막는 묶음은 받지 않습니다.
+
+<!-- CHANGELOG · 2026-12-08: (변경) 역할 문구가 읽게 하는 규칙 진입점을 CLAUDE.md에서 AGENTS.md로(진입점 정본 변경) -->
