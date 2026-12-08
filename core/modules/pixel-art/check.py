@@ -89,11 +89,14 @@ def flow():
 
 
 def self_tests():
-    """검사 도구 넷이 결함 그림을 잡고 깨끗한 그림을 통과시키는지 — 각 도구의 자기 시험을 돌립니다."""
+    """각 도구의 자기 시험을 돌립니다 — 검사 도구 다섯은 결함 그림을 잡고 깨끗한 그림을 통과시키는지,
+    보는 도구인 검토 시트는 구획을 제자리에 그리는지 봅니다."""
     import contextlib
     import io
+    import frame_check
     import icon_check
     import lint
+    import review_sheet
     import scale_plan
     import tile_check
     fails = []
@@ -105,6 +108,8 @@ def self_tests():
         if scale_plan.self_test() != 0:
             fails.append("scale_plan 자기 시험 실패")
         fails += ["타일 검사 — " + f for f in tile_check.self_test()]
+        fails += ["프레임 검사 — " + f for f in frame_check.self_test()]
+        fails += ["검토 시트 — " + f for f in review_sheet.self_test()]
     r = scale_plan.fit((384, 216), (2532, 1170))
     if (r["scale"], r["bars"]) != (5, (612, 90)):
         fails.append("scale_plan — 384×216 → 2532×1170 배율 · 띠 %s" % ((r["scale"], r["bars"]),))

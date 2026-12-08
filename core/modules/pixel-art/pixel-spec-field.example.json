@@ -22,7 +22,7 @@
       "EYE": ["#FFFFFF", "#7FD0E0", "#3E8FB8", "#2A4F80"]
     }
   },
-  "limits": {"colors_max": 32},
+  "limits": {"colors_max": 16},
   "animations": {
     "idle": {"frames": 4, "ms": [250, 200, 250, 200], "loop": true,
              "offsets": {"head": [[0, 0], [0, 0], [0, 1], [0, 1]],

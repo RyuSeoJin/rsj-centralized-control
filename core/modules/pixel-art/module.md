@@ -1,3 +1,4 @@
+<!-- CHANGELOG v1.2 · 2026-11-03 — (추가) 만드는 · 검토하는 에이전트의 다듬기 고리(pixel-review-loop) · 검토 시트 도구 -->
 <!-- CHANGELOG v1.1 · 2026-10-19 — (변경) 제작 경로 선택과 공통 승인·보존·검수 규칙 연결 -->
 # pixel-art — 픽셀 아트 그림을 같은 규칙으로 만들고 화면에 매끄럽게 올립니다
 
@@ -18,9 +19,9 @@
 
 | 갈래 | 무엇 |
 |---|---|
-| 규칙 | `rules/pixel-production.md`(입력 · 승인 · 보존 · 검수 · 배포) · `rules/pixel-style.md`(스타일 · 치비 §9 · 레퍼런스 세트 §10) · `rules/pixel-pipeline.md`(제작 절차) · `rules/pixel-rig.md`(Spine 리깅) · `rules/pixel-anim.md`(프레임 애니메이션) · `rules/pixel-motion.md`(움직임 원리) · `rules/pixel-render.md`(화면에 올리기 · 카메라) · `rules/pixel-tile.md`(타일 · 배경) · `rules/pixel-ui.md`(UI · 아이콘 · 글꼴) · `rules/pixel-fx.md`(이펙트 · 오브젝트) |
+| 규칙 | `rules/pixel-production.md`(입력 · 승인 · 보존 · 검수 · 배포) · `rules/pixel-style.md`(스타일 · 치비 §9 · 레퍼런스 세트 §10) · `rules/pixel-pipeline.md`(제작 절차) · `rules/pixel-rig.md`(Spine 리깅) · `rules/pixel-anim.md`(프레임 애니메이션) · `rules/pixel-motion.md`(움직임 원리) · `rules/pixel-render.md`(화면에 올리기 · 카메라) · `rules/pixel-tile.md`(타일 · 배경) · `rules/pixel-ui.md`(UI · 아이콘 · 글꼴) · `rules/pixel-fx.md`(이펙트 · 오브젝트) · `rules/pixel-review-loop.md`(만드는 · 검토하는 에이전트로 다듬기) |
 | 용어 | `pixel-art-dictionary.md` |
-| 도구 | `scripts/`의 변환(`pixelize.py`) · 팔레트 제안(`palette_suggest.py`) · 레이어 쌓기(`sprite_build.py`) · 동작 합성(`anim_build.py`) · 검사(`lint.py`) · 라인업 시트(`lineup.py`) · Spine 뼈대(`spine_rig.py`) · 타일셋 검사(`tile_check.py`) · 아이콘 시트 검사(`icon_check.py`) · 기준 해상도 배율 계획(`scale_plan.py`). 검사 도구는 결함을 일부러 넣은 그림으로 스스로를 시험합니다 |
+| 도구 | `scripts/`의 변환(`pixelize.py`) · 팔레트 제안(`palette_suggest.py`) · 레이어 쌓기(`sprite_build.py`) · 동작 합성(`anim_build.py`) · 검사(`lint.py`) · 프레임 일관성 검사(`frame_check.py`) · 검토 시트(`review_sheet.py`) · 라인업 시트(`lineup.py`) · Spine 뼈대(`spine_rig.py`) · 타일셋 검사(`tile_check.py`) · 아이콘 시트 검사(`icon_check.py`) · 기준 해상도 배율 계획(`scale_plan.py`). 검사 도구는 결함을 일부러 넣은 그림으로 스스로를 시험합니다 |
 | 프로젝트 폴더 | `source/`(입력 그림) · `sprites/`(원본 `.aseprite`) · `export/`(다시 만들 수 있는 파생물). 타일은 각 폴더의 `tiles/` 아래, 이펙트 · 오브젝트는 `export/fx/` · `export/objects/` |
 | 프로젝트가 쓰는 정본 | 사양 파일 `spec/design/pixel-spec-{용도}.json` — 켠 뒤 사람이 씁니다. 예시는 `pixel-spec.example.json`(등신대) · `pixel-spec-field.example.json`(치비 · 동작) · `pixel-spec-tile.example.json`(타일 · 배경) |
 | 의존성 | `requirements.txt` (Pillow) |
@@ -57,6 +58,7 @@ python core/modules/aseprite/scripts/aseprite_env.py
 | 타일 · 배경 · 패럴랙스용 그림을 만들 때 | `rules/pixel-tile.md` · 프로젝트의 타일 사양 파일 · 캐릭터 사양(캐릭터 상자 · 광원 · 공유 램프) | 타일 사양이 없으면 타일 크기 · 시점을 추측하지 않고 사양부터 확정받습니다. 이미 쓰는 시트 칸은 옮기지 않습니다 |
 | UI · 아이콘 · 패널 · 픽셀 글꼴을 만들 때 | `rules/pixel-ui.md` · 프로젝트의 UI 사양 파일 | 아이콘을 축소해 다른 크기를 만들지 않습니다. 한글 글꼴 크기 · 글꼴 라이선스가 정해지기 전에는 글을 얹지 않습니다 |
 | 이펙트 · 오브젝트를 만들 때 | `rules/pixel-fx.md` (타이밍은 `rules/pixel-motion.md`, 화면 처리는 `rules/pixel-render.md`) | 앵커 · 원점 · 혼합 방식을 사양에 적기 전에는 내보내지 않습니다 |
+| 승인에 올릴 그림 · 동작 · 이펙트를 만들거나 다듬을 때 | `rules/pixel-review-loop.md` · `core/base/rules/agent-delegation.md` | 검토하는 에이전트에게 만드는 쪽의 의도를 넘기지 않습니다. 같은 1위 문제가 두 판 연속 남거나 6판을 넘으면 멈추고 사용자에게 묻습니다 |
 | 등신 · 캔버스 · 팔레트를 바꿀 때 | 프로젝트 change-log의 현행 기준 | 이미 만든 캐릭터를 모두 다시 맞춰야 하므로 승인 전에는 바꾸지 않습니다 |
 
 ## 자기 점검
@@ -65,8 +67,8 @@ python core/modules/aseprite/scripts/aseprite_env.py
 python core/modules/pixel-art/check.py
 ```
 
-예시 사양으로 「변환 → 검사 → Lua → Spine 뼈대」 한 벌을 돌려 보고, 검사 도구 넷(`lint` · `tile_check` ·
-`icon_check` · `scale_plan`)의 자기 시험을 돌립니다. Aseprite 실행은 컴퓨터
+예시 사양으로 「변환 → 검사 → Lua → Spine 뼈대」 한 벌을 돌려 보고, 검사 도구 다섯(`lint` · `frame_check` · `tile_check` ·
+`icon_check` · `scale_plan`)과 검토 시트(`review_sheet`)의 자기 시험을 돌립니다. Aseprite 실행은 컴퓨터
 환경이라 점검에 넣지 않습니다.
 
 <!-- CHANGELOG · 2026-10-12: (변경) 참조를 항목 제목과 작업 유형 이름으로 표기 -->
